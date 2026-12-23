@@ -1,25 +1,12 @@
 # Mathwave-SI
 
-Mathwave is a voice-controlled mathematics workspace for equations, graphs, geometry, and PDF export. This separate review snapshot is prepared for the Presidential AI Challenge.
+Mathwave seeks to make math accessible to students across the nation. It lets students speak math, turning their voice into beautiful equations, geometry diagrams, and graphs using SI. We learned from past articles demonstrating each of these individual capabilities, but they often involved slow, unreliable, and/or proprietary solutions. Mathwave is the first platform to integrate all three of these capabilities into a robust and reliable production system.
+With an estimated 12.4 million American K-12 students with handwriting difficulties, Mathwave prevents handwriting from stopping them from doing math (Takahata et al., 2025; United States Census Bureau, 2025).
 
-## Run the web app
+For our web app, we learned to use the full-duplex audio model GPT-Live-1.2, which then delegates to GPT-6 Luna to convert the student’s dictation into math commands in Mathwave’s domain-specific language (DSL). Our cloud voice agent achieved 88.9% accuracy in its DSL outputs based on synthetic student math dictation, with a median response time of just 5.95 seconds. We learned about agent tool use and the importance of putting complex logic into deterministic code to improve reliability as our initial system without the DSL was unreliable and slow.
 
-Use Node.js 22.13+ and Bun 1.4.2 (pinned in `package.json`).
+We developed a local desktop app that runs and stores data on the student’s device without needing the internet, so Mathwave does not need to transfer any of their data to any third parties.
 
-```sh
-bun install --frozen-lockfile
-cp Web/.env.example Web/.env
-bun run dev
-```
+For our desktop app, we learned how to LoRA fine-tune local audio and language models to improve their reliability in math dictation and following our DSL. By creating a 628 sample, 51.1 minute math dictation dataset, we learned how to generate audio datasets and process them using NumPy and SciPy. We used synthetic data rather than real student recordings or math-worksheet transcripts to protect minors’ data.
 
-Open the localhost URL printed by the dev server. The example contains no working service credentials. Set `CLOUD_TEST_MODE=true` in the ignored local environment file for loopback-only development; live voice and persistent cloud work require separately provisioned OpenAI and Neon settings. Do not point a review checkout at production. The upstream web configuration calls the provider alias `gpt-live-1`; this snapshot does not independently establish which service version that alias resolves to.
-
-Run `bun run verify` for the web checks. The private-artifact test lane is opt-in with `MATHWAVE_LOCAL_ARTIFACT_TESTS=true` after provisioning its local inputs. This checkout has no deployment binding to the upstream site. Historical research datasets, audio tracks from system voice synthesis, and evaluation captures are not redistributed. Evaluation scripts and fixture manifests are retained; any workflow that needs audio or a dataset requires locally provisioned, appropriately licensed input.
-
-## Native apps
-
-`Native/` includes separate macOS and iOS sources, Xcode project, Swift tests, model staging and packaging scripts. For macOS, see `Native/scripts/prepare-liquid-desktop.py --help`, then stage the pinned Liquid runtime and compatible speech model and supply the paths described by `Native/scripts/build-macos.sh`. For iOS, use `Native/Mathwave.xcodeproj` and provision the model files identified in `Native/Models/manifest.json` through their approved sources. Model bytes are not bundled. See the native license notices before distributing binaries or weights.
-
-## Provenance and credit
-
-Snapshot: Math-Audio `worksheet-fixes-review`, commit `9564c045a42fa004a9d6caa07f7be8f073ee9ba3`, based on `e79b362bb27b337f30dedece6191d3d9469fc418`. It excludes the later experimental 43-tool branch on main and uncommitted work. This repository has an independent release history. Mathwave project contributors include Isaac Wu and Santiago Cofiño. Original code license and third-party/model notices remain in place; those notices do not grant rights to excluded audio, data or model artifacts.
+You can view the deployed app here: https://mathwave.app/

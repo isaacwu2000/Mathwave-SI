@@ -1,0 +1,39 @@
+{
+  "name": "math-audio-repository",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "bun run --cwd Web dev",
+    "dev:open": "bun run --cwd Web dev:open",
+    "build": "bun run --cwd Web build",
+    "start": "bun run --cwd Web start",
+    "lint": "bun run --cwd Web lint",
+    "format": "bun run --cwd Web format",
+    "test": "bun run --cwd Web test",
+    "typecheck": "bun run --cwd Web typecheck",
+    "eval:train": "bun run --cwd Web eval:train",
+    "eval:test": "bun run --cwd Web eval:test",
+    "eval:agent": "bun run --cwd Web eval:agent",
+    "check:setup": "bun run --cwd Web check:setup",
+    "migrate:cloud": "bun run --cwd Web migrate:cloud",
+    "test:watch": "bun run --cwd Web test:watch",
+    "check:boundaries": "bun run --cwd Web check:boundaries",
+    "verify": "bun run --cwd Web verify",
+    "test:native": "bash Native/scripts/test.sh",
+    "build:native": "bash Native/scripts/build-macos.sh",
+    "eval:voice": "bun Evals/scripts/evaluate-journey.ts suite",
+    "eval:journey": "bun Evals/scripts/evaluate-journey.ts"
+  },
+  "packageManager": "bun@1.4.2",
+  "workspaces": [
+    "Web",
+    "Evals",
+    "Training/LLM"
+  ],
+  "overrides": {
+    "sharp": "0.35.4"
+  }
+}
